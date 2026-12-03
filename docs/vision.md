@@ -18,19 +18,19 @@
 
 ## 2. Decisiones ya tomadas
 
-| Tema | Decisión |
-|---|---|
-| Dueño de la web | Cafetería de especialidad (preparación de café); **tostaduría como módulo futuro** |
-| Intercambio | Trueque café por café; **regalos** en cumpleaños, Navidad y eventos locales |
-| Límite | Menos de 1 kg por intercambio |
-| Tipos de café | Marca comercial, tostado casero, producción propia, grano verde tostado por el usuario |
-| Calificación | Por **calidad del grano**, sin estrellas |
-| IA | **Propia, local en la infraestructura de la web, gratuita** (modelo abierto) |
-| Perfiles | El detallado es privado; el público es sencillo |
-| Empresas | Solo **observan** los comentarios de su café, anonimizados |
-| Nivel visual | **B**: 3D puntual + fotos por capas + transiciones cinematográficas |
-| Inicio de sesión | Google + correo |
-| Idioma | Español |
-| Licencia | Propietaria, repositorio visible |
+| Tema             | Decisión                                                                               |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| Dueño de la web  | Cafetería de especialidad (preparación de café); **tostaduría como módulo futuro**     |
+| Intercambio      | Trueque café por café; **regalos** en cumpleaños, Navidad y eventos locales            |
+| Límite           | Menos de 1 kg por intercambio                                                          |
+| Tipos de café    | Marca comercial, tostado casero, producción propia, grano verde tostado por el usuario |
+| Calificación     | Por **calidad del grano**, sin estrellas                                               |
+| IA               | **Propia, local en la infraestructura de la web, gratuita** (modelo abierto)           |
+| Perfiles         | El detallado es privado; el público es sencillo                                        |
+| Empresas         | Solo **observan** los comentarios de su café, anonimizados                             |
+| Nivel visual     | **B**: 3D puntual + fotos por capas + transiciones cinematográficas                    |
+| Inicio de sesión | Google + correo                                                                        |
+| Idioma           | Español                                                                                |
+| Licencia         | Propietaria, repositorio visible                                                       |
 
 ---

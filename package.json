@@ -6,8 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "tipos": "next typegen && tsc --noEmit"
+    "lint": "eslint . --max-warnings=0",
+    "tipos": "next typegen && tsc --noEmit",
+    "lint:corregir": "eslint . --fix",
+    "formato": "prettier --write .",
+    "formato:comprobar": "prettier --check .",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -21,6 +25,10 @@
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.0",
+    "eslint-config-prettier": "10.1.9",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
