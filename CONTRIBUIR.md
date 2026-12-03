@@ -57,7 +57,9 @@ normal para activar el gancho; no omitas las verificaciones en trabajo habitual.
 ## Presentar un PR
 
 1. Parte de `desarrollo` y crea la rama indicada en el plan.
-2. Describe objetivo, archivos, tareas, criterio de cierre y dependencias.
+2. Usa un título con el prefijo del tipo de cambio (`docs:`, `func:`, `prueba:`,
+   etc.). No incluyas identificadores numerados del plan en títulos ni
+   descripciones. Describe objetivo, archivos, tareas, criterio y dependencias.
 3. Ejecuta las verificaciones apropiadas y registra resultados reales.
 4. En cambios visuales adjunta capturas de PC, tablet y teléfono. Comprueba teclado
    y `prefers-reduced-motion` si hay animaciones.
