@@ -61,3 +61,18 @@ con teclado, errores de ejecución, ausencia de desbordamiento y lectura con
 movimiento reducido en PC, tablet y teléfono. No hace falta iniciar otro servidor.
 `pnpm pruebas:observar` ejecuta las pruebas de unidad en modo de observación.
 Los informes locales están en `playwright-report/` y `test-results/`.
+
+## Integración continua
+
+GitHub Actions ejecuta `descripcion` y `calidad` al abrir o actualizar solicitudes
+hacia main o desarrollo, al editar sus metadatos y al integrar cambios. Calidad
+verifica formato, lint, tipos, pruebas unitarias, compilación y navegador sobre
+Node.js 22. Los informes de Playwright se conservan siete días como artefactos.
+Las acciones están fijadas por SHA y el token solo puede leer el repositorio.
+
+Los títulos llevan un prefijo según el tipo de cambio. Títulos y descripciones
+no incluyen identificadores numerados del plan; `herramientas/verificar-descripcion.mjs`
+comprueba esta regla a partir del evento JSON, sin evaluar su texto como código.
+
+Al integrar la configuración de CI y comprobar su primera ejecución, los checks
+`descripcion` y `calidad` se exigen en la protección de ambas ramas principales.
