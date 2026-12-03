@@ -17,5 +17,5 @@ body:
   - type: input
     id: entrega
     attributes:
-      label: PR del plan relacionado
-      placeholder: PR-XXX o «Sin asignar»
+      label: Entrega del plan relacionada
+      placeholder: Nombre de la entrega o «Sin asignar»

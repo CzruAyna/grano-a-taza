@@ -1,6 +1,10 @@
 ## Objetivo
 
-PR-XXX · Describe el problema y el resultado observable.
+Describe el problema y el resultado observable.
+
+El título debe empezar con `docs:`, `func:`, `arreglo:`, `escena:`, `prueba:`,
+`refactor:` o `estilo:`, según el cambio. No incluyas identificadores numerados
+del plan en el título ni en la descripción.
 
 ## Archivos
 
@@ -8,7 +12,7 @@ PR-XXX · Describe el problema y el resultado observable.
 
 ## Tareas
 
-- [ ] Alcance del PR del plan implementado.
+- [ ] Alcance de la entrega implementado.
 - [ ] Código, textos y documentación propios en español.
 - [ ] Validación apropiada ejecutada y resultados descritos.
 - [ ] Sin secretos ni datos personales reales.
