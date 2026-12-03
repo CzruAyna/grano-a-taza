@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Base legible; el sistema de diseño se incorpora desde PR-015. */
+:root {
+  color-scheme: light;
+  background: #faf7f2;
+  color: #30201c;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 3px solid #7a4825;
+  outline-offset: 5px;
+}
+
+.salto-contenido {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.75rem;
+  background: #fff;
+  transform: translateY(-200%);
+}
+
+.salto-contenido:focus {
+  transform: translateY(0);
+}
