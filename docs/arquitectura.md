@@ -27,27 +27,27 @@
 
 ## 4. Tecnologías
 
-| Capa | Tecnología |
-|---|---|
-| Framework | **Next.js (App Router) + TypeScript** |
-| Estilos | **Tailwind CSS** |
-| Animación por scroll | **GSAP + ScrollTrigger** (escenas fijadas, líneas de tiempo) |
-| Scroll suave | **Lenis** |
-| 3D | **React Three Fiber + Drei** (glTF comprimido con Draco/KTX2) |
-| Micro-interacciones | **Motion (Framer Motion)** |
-| Transiciones entre páginas | **View Transitions API** + Motion |
-| Shaders | GLSL (vapor, brillo del grano) |
-| Autenticación | **Auth.js v5** (Google + correo con enlace mágico) |
-| Base de datos | **PostgreSQL** (Neon o Supabase, plan gratuito) + **Prisma** |
-| Imágenes | **Cloudinary** o Supabase Storage + `next/image` |
-| Tiempo real (chat del acuerdo) | Supabase Realtime o Pusher (plan gratuito) |
-| Correo | **Resend** |
-| Validación | **Zod** |
-| Mapa | **Leaflet + OpenStreetMap** |
-| IA | **Ollama** (Qwen 3 1.7B/4B o Gemma 3 4B) + embeddings (EmbeddingGemma / bge-small) |
-| Trabajador IA | **Node.js/TypeScript** en **Docker** |
-| Pruebas | **Vitest** (unidad), **Playwright** (extremo a extremo) |
-| Hosting web | **Vercel** (plan gratuito para empezar) |
+| Capa                           | Tecnología                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| Framework                      | **Next.js (App Router) + TypeScript**                                              |
+| Estilos                        | **Tailwind CSS**                                                                   |
+| Animación por scroll           | **GSAP + ScrollTrigger** (escenas fijadas, líneas de tiempo)                       |
+| Scroll suave                   | **Lenis**                                                                          |
+| 3D                             | **React Three Fiber + Drei** (glTF comprimido con Draco/KTX2)                      |
+| Micro-interacciones            | **Motion (Framer Motion)**                                                         |
+| Transiciones entre páginas     | **View Transitions API** + Motion                                                  |
+| Shaders                        | GLSL (vapor, brillo del grano)                                                     |
+| Autenticación                  | **Auth.js v5** (Google + correo con enlace mágico)                                 |
+| Base de datos                  | **PostgreSQL** (Neon o Supabase, plan gratuito) + **Prisma**                       |
+| Imágenes                       | **Cloudinary** o Supabase Storage + `next/image`                                   |
+| Tiempo real (chat del acuerdo) | Supabase Realtime o Pusher (plan gratuito)                                         |
+| Correo                         | **Resend**                                                                         |
+| Validación                     | **Zod**                                                                            |
+| Mapa                           | **Leaflet + OpenStreetMap**                                                        |
+| IA                             | **Ollama** (Qwen 3 1.7B/4B o Gemma 3 4B) + embeddings (EmbeddingGemma / bge-small) |
+| Trabajador IA                  | **Node.js/TypeScript** en **Docker**                                               |
+| Pruebas                        | **Vitest** (unidad), **Playwright** (extremo a extremo)                            |
+| Hosting web                    | **Vercel** (plan gratuito para empezar)                                            |
 
 ---
 

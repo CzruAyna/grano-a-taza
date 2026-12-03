@@ -1,6 +1,6 @@
 name: Proponer una mejora
 description: Relaciona una necesidad con el plan del proyecto.
-title: "[Propuesta]: "
+title: '[Propuesta]: '
 body:
   - type: textarea
     id: necesidad

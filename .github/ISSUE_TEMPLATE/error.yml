@@ -1,6 +1,6 @@
 name: Informar un error
 description: Describe un comportamiento incorrecto que pueda reproducirse.
-title: "[Error]: "
+title: '[Error]: '
 body:
   - type: markdown
     attributes:

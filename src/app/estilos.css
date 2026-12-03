@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Base legible; el sistema de diseño se incorpora desde PR-015. */
 :root {

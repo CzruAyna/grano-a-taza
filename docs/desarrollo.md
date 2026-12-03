@@ -32,3 +32,16 @@ para representar esta página inicial.
 
 Referencias: [instalación de Next.js](https://nextjs.org/docs/app/getting-started/installation)
 y [CLI create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Calidad y commits
+
+```sh
+pnpm lint
+pnpm formato:comprobar
+pnpm tipos
+```
+
+`pnpm formato` aplica el formato. `pnpm install` ejecuta `prepare` para habilitar
+Husky; su gancho `pre-commit` usa lint-staged para verificar solo lo preparado.
+La especificación original y la copia del plan se conservan sin reformatear.
+Los archivos generados y los informes quedan excluidos de las herramientas.
