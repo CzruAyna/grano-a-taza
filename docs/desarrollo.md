@@ -1,0 +1,34 @@
+# Desarrollo local
+
+Usa Node.js 22 LTS y pnpm 10.32.1 (fijado en `package.json`). Node.js 24 también
+está permitido para desarrollo; CI valida Node.js 22.
+
+```sh
+corepack enable
+corepack prepare pnpm@10.32.1 --activate
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Si tu instalación de Node no incluye Corepack, instala pnpm desde su distribución
+oficial: `npm install --global pnpm@10.32.1`.
+
+Abre <http://localhost:3000>. Esta base no requiere variables de entorno ni
+servicios externos. La validación de entorno corresponde al PR-010.
+
+```sh
+pnpm tipos
+pnpm build
+pnpm start
+```
+
+`pnpm start` sirve la compilación de producción creada por `pnpm build`.
+La estructura parte de `create-next-app@16.5.0`, con TypeScript estricto,
+App Router, Tailwind CSS y el alias `@/*` hacia `src/`.
+
+Las carpetas propias usan nombres en español; Next.js conserva sus nombres de
+archivo convencionales. No se cargan fuentes, imágenes ni servicios remotos
+para representar esta página inicial.
+
+Referencias: [instalación de Next.js](https://nextjs.org/docs/app/getting-started/installation)
+y [CLI create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
