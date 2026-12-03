@@ -11,7 +11,10 @@
     "lint:corregir": "eslint . --fix",
     "formato": "prettier --write .",
     "formato:comprobar": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "pruebas": "vitest run",
+    "pruebas:observar": "vitest",
+    "pruebas:e2e": "playwright test"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -19,7 +22,10 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -27,14 +33,17 @@
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "10.1.9",
     "husky": "9.1.7",
+    "jsdom": "31.0.1",
     "lint-staged": "17.6.3",
     "prettier": "3.10.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@10.32.1",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22 <25"
-  }
+  },
+  "type": "module"
 }

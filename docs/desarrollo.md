@@ -45,3 +45,19 @@ pnpm tipos
 Husky; su gancho `pre-commit` usa lint-staged para verificar solo lo preparado.
 La especificación original y la copia del plan se conservan sin reformatear.
 Los archivos generados y los informes quedan excluidos de las herramientas.
+
+## Pruebas
+
+```sh
+pnpm pruebas
+pnpm build
+pnpm exec playwright install chromium
+pnpm pruebas:e2e
+```
+
+Vitest verifica el contenido, los destinos y el enlace de salto. Playwright sirve
+la compilación de producción en el puerto 3100 y comprueba idioma, navegación
+con teclado, errores de ejecución, ausencia de desbordamiento y lectura con
+movimiento reducido en PC, tablet y teléfono. No hace falta iniciar otro servidor.
+`pnpm pruebas:observar` ejecuta las pruebas de unidad en modo de observación.
+Los informes locales están en `playwright-report/` y `test-results/`.
