@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.ejemplo
+*.log
+/coverage/
+/playwright-report/
+/test-results/
+/trabajador-ia/modelos/
+.pnpm-store/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.husky/_/
+/evidencias/
