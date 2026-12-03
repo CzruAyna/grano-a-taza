@@ -1,0 +1,21 @@
+name: Proponer una mejora
+description: Relaciona una necesidad con el plan del proyecto.
+title: "[Propuesta]: "
+body:
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: Necesidad de la persona usuaria
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Comportamiento propuesto y criterio de aceptación
+    validations:
+      required: true
+  - type: input
+    id: entrega
+    attributes:
+      label: Entrega del plan relacionada
+      placeholder: Nombre de la entrega o «Sin asignar»
