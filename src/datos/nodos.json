@@ -1,0 +1,10 @@
+{
+  "puerta": { "titulo": "Grano a Taza", "salidas": ["entrada"] },
+  "entrada": {
+    "titulo": "Pasa, estás en casa.",
+    "salidas": ["compartir", "barra", "conocer"]
+  },
+  "compartir": { "titulo": "Compartir", "salidas": [] },
+  "barra": { "titulo": "La cafetería", "salidas": [] },
+  "conocer": { "titulo": "Conocer", "salidas": [] }
+}
