@@ -1,15 +1,19 @@
 # Plan de entregas
 
-La prioridad es entregar una web que se pueda recorrer y probar en cada paso. Cada cambio coherente se revisa en una solicitud hacia main. El título y la descripción explican su resultado en español.
+La [especificación v3](especificacion-v3.md) guía la experiencia. La [versión inicial](especificacion.md) queda como antecedente. Cada entrega visible se integra directamente a main mediante un PR en español, sin códigos del plan, después de pasar las comprobaciones del repositorio.
 
-| Entrega | Qué podrás probar | Criterio de cierre |
+| Entrega | Resultado comprobable | Estado |
 | --- | --- | --- |
-| Portada y preparación | Navegación por la portada, información de origen y recetas desplegables | Funciona con teclado, teléfono, tablet y PC |
-| Catálogo y calculadora | Filtrar cafés de ejemplo y calcular agua o bebida para una dosis | Los filtros y cantidades responden en la misma página |
-| Vista pública | Abrir el sitio desde un enlace | El despliegue reproduce la versión validada, con créditos de recursos |
-| Información de la cafetería | Consultar carta, horarios, contacto y ubicación | Los datos de negocio están confirmados |
-| Comunidad persistente | Crear una cuenta y consultar lotes reales | Sesiones, almacenamiento y permisos verificados |
-| Intercambio y catas | Completar un trueque y registrar una cata | Flujo completo con permisos y privacidad verificados |
-| Experiencia cinematográfica e IA | Recorrer escenas y recibir sugerencias de cata | Accesibilidad, rendimiento y opción de usar la web sin IA |
+| Fundación | Proyecto, pruebas, CI y seguridad del repositorio | Integrada; quedan Zod, versión y vistas previas |
+| Puerta y recorrido simple | Entrar, elegir tres caminos, volver y cambiar tema | Entrega actual |
+| Visor panorámico | Mirar con arrastre y teclado, zoom, límites, puntos y memoria acotada | Siguiente |
+| Viaje y respaldo | Transiciones, plano, rutas individuales, niveles y carga real | Pendiente |
+| Fotografía y trazos | Puerta y panoramas del local, dibujo que revela la foto | Requiere fotos |
+| Barra y objetos | Barista, vapor, pizarra, lámpara y sonido optativo | Requiere fotos, clip y datos del local |
+| Conocer | Rueda de sabores, historia, tuestes, origen y proceso | Pendiente |
+| Compartir | Acceso, lotes, acuerdos, opiniones y regalos | Pendiente |
+| Comunidad y lanzamiento | IA opcional, marcas, moderación, accesibilidad y rendimiento | Pendiente |
 
-La fundación técnica ya está integrada. La [especificación original](especificacion.md) conserva el detalle técnico, las etapas y los criterios de las tareas de fondo. Se incorporan a la entrega que los necesita.
+La portada abandona el scroll y el contenido de recetas. Los cafés más compartidos solo aparecerán cuando existan cinco cafés reales. Para el lanzamiento del recorrido se mantienen los objetivos de Lighthouse móvil de 85 o más, LCP menor a 2,5 s y al menos 30 FPS en equipos modestos.
+
+Los dibujos de esta entrega son esquemáticos. Para representar el local hacen falta la foto frontal de la puerta (y confirmar cuántas hojas tiene), fotos desde el centro hacia cada lado y fotos de la barra. El repositorio solo guardará medios optimizados y sus créditos.

@@ -33,5 +33,4 @@ e indica las dimensiones. Para cambios sin interfaz: «No corresponde».
 
 ## Depende de
 
-PR anterior o «Ninguno». El destino final es `desarrollo`; en una serie pendiente
-de revisión se puede usar temporalmente la rama precedente para aislar el diff.
+Describe la dependencia por su nombre o escribe «Ninguna». Abre la solicitud hacia main.

@@ -1,62 +1,40 @@
-import { test as probar, expect as esperar } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-probar(
-  'la portada es legible, accesible por teclado y no desborda',
-  async ({ page: pagina }) => {
-    const errores: string[] = [];
-    pagina.on('pageerror', (error) => errores.push(error.message));
-    const respuesta = await pagina.goto('/');
+test('entra, visita los tres lugares y vuelve sin scroll', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Grano a Taza' })).toBeVisible();
+  await page.getByRole('button', { name: 'Empuja.' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Pasa, estás en casa.' })).toBeFocused();
 
-    esperar(respuesta?.status()).toBe(200);
-    await esperar(pagina).toHaveTitle('Grano a Taza | Café y comunidad');
-    await esperar(pagina.locator('html')).toHaveAttribute('lang', 'es');
-    await esperar(
-      pagina.getByRole('heading', { level: 1, name: 'Un buen café merece compartirse.' }),
-    ).toBeVisible();
-    await esperar(
-      pagina.getByRole('link', { name: 'Conoce el proyecto' }),
-    ).toHaveAttribute('href', 'https://github.com/CzruAyna/grano-a-taza');
-    const sinDesbordamiento = await pagina.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    );
-    esperar(sinDesbordamiento).toBe(true);
-
-    await pagina.keyboard.press('Tab');
-    await esperar(
-      pagina.getByRole('link', { name: 'Saltar al contenido' }),
+  const plano = page.getByRole('navigation', { name: 'Plano de la cafetería' });
+  for (const lugar of ['Compartir', 'La cafetería', 'Conocer']) {
+    await plano.getByRole('button', { name: lugar }).click();
+    await expect(page.getByRole('heading', { name: lugar })).toBeFocused();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight),
+    ).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(
+      page.getByRole('heading', { name: 'Pasa, estás en casa.' }),
     ).toBeFocused();
-    await pagina.keyboard.press('Enter');
-    await esperar(pagina.getByRole('main')).toBeFocused();
-    esperar(errores).toEqual([]);
-  },
-);
+  }
+});
 
-probar(
-  'conserva el contenido al solicitar movimiento reducido',
-  async ({ page: pagina }) => {
-    await pagina.emulateMedia({ reducedMotion: 'reduce' });
-    await pagina.goto('/');
-    await esperar(
-      pagina.getByRole('heading', { name: 'Estamos preparando la casa' }),
-    ).toBeVisible();
-  },
-);
-
-probar(
-  'filtra el catálogo y recalcula la receta al cambiar la dosis',
-  async ({ page: pagina }) => {
-    await pagina.goto('/');
-    await pagina
-      .getByRole('combobox', { name: 'Proceso', exact: true })
-      .selectOption('Natural');
-    await esperar(pagina.getByRole('heading', { name: 'Yirgacheffe' })).toBeVisible();
-    await esperar(pagina.getByRole('heading', { name: 'Caranavi' })).toHaveCount(0);
-    await pagina
-      .getByRole('combobox', { name: 'Método', exact: true })
-      .selectOption('Espresso');
-    await pagina.getByLabel('Café en gramos').fill('18');
-    await esperar(pagina.locator('output')).toHaveText('36 g de bebida en taza');
-    await pagina.getByLabel('Café en gramos').fill('');
-    await esperar(pagina.locator('output')).toContainText('Introduce entre 1 y 200');
-  },
-);
+test('recuerda el tema y muestra el estado del acceso', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Cambiar tema Leche o Espresso' }).click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-tema', 'leche');
+  await page.getByRole('button', { name: 'Empuja.' }).click();
+  await page
+    .getByRole('navigation', { name: 'Plano de la cafetería' })
+    .getByRole('button', { name: 'Compartir' })
+    .click();
+  await page.getByRole('button', { name: 'Tengo café' }).click();
+  await expect(page.getByRole('status')).toHaveText(
+    'Tengo café: el acceso llegará pronto.',
+  );
+});
