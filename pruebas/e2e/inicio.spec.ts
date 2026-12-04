@@ -38,3 +38,21 @@ test('recuerda el tema y muestra el estado del acceso', async ({ page }) => {
     'Tengo café: el acceso llegará pronto.',
   );
 });
+
+test('permite pausar las tintas y respeta el movimiento reducido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const pausa = page.getByRole('button', { name: 'Pausar colores' });
+  const tinta = page.locator('.tinta-rosa').first();
+  await pausa.click();
+  await expect(pausa).toHaveAttribute('aria-pressed', 'true');
+  await expect(tinta).toHaveCSS('animation-play-state', 'paused');
+  await page.getByRole('button', { name: 'Empuja.' }).click();
+  await expect(page.getByRole('heading', { name: 'Pasa, estás en casa.' })).toBeFocused();
+  await expect(tinta).toHaveCSS('animation-play-state', 'paused');
+  await pausa.click();
+  await expect(tinta).toHaveCSS('animation-play-state', 'running');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(tinta).toHaveCSS('animation-name', 'none');
+  await expect(pausa).toBeHidden();
+});
