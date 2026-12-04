@@ -16,4 +16,4 @@ La [especificación v3](especificacion-v3.md) guía la experiencia. La [versión
 
 La portada abandona el scroll y el contenido de recetas. Los cafés más compartidos solo aparecerán cuando existan cinco cafés reales. Para el lanzamiento del recorrido se mantienen los objetivos de Lighthouse móvil de 85 o más, LCP menor a 2,5 s y al menos 30 FPS en equipos modestos.
 
-Los dibujos de esta entrega son esquemáticos. Para representar el local hacen falta la foto frontal de la puerta (y confirmar cuántas hojas tiene), fotos desde el centro hacia cada lado y fotos de la barra. El repositorio solo guardará medios optimizados y sus créditos.
+La fachada y el salón reproducen el encuadre de las referencias en dibujo vectorial. Las tintas rosa cereza y menta se alternan en los cristales, el letrero y los faroles. El recorrido conserva ambos colores en reposo cuando se activa el movimiento reducido. Para el visor panorámico faltan tomas desde el centro hacia cada lado de la cafetería.

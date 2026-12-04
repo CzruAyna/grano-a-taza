@@ -1,81 +1,237 @@
-const barrotes = [119, 140, 161, 182, 203];
+import type { ReactNode } from 'react';
+import { Salon } from './salon';
 
-function Reja({ x }: { x: number }) {
+function Grabado({
+  caja,
+  nombre,
+  abriendo,
+  children,
+}: {
+  caja: string;
+  nombre: string;
+  abriendo?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <g>
-      <path d={`M${x - 7} 133h14v83h-14z M${x} 134v82`} />
-      {[150, 174, 198].map((y) => (
-        <path key={y} d={`M${x} ${y}c-11-13-8 9 0 4c8 5 11-17 0-4`} />
+    <svg
+      viewBox={caja}
+      className="grabado"
+      data-abriendo={abriendo}
+      role="img"
+      aria-label={nombre}
+    >
+      <defs>
+        <linearGradient
+          id="reflejo"
+          x1="0"
+          y1="1"
+          x2="1"
+          y2="0"
+          gradientUnits="objectBoundingBox"
+        >
+          <stop className="tinta-rosa" />
+          <stop offset=".53" className="tinta-marfil" />
+          <stop offset="1" className="tinta-menta" />
+        </linearGradient>
+        <linearGradient
+          id="contorno"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="690"
+          y2="530"
+          spreadMethod="reflect"
+        >
+          <stop className="tinta-rosa" />
+          <stop offset="1" className="tinta-menta" />
+        </linearGradient>
+        <linearGradient id="cristal" x2="1" y2="1">
+          <stop className="tinta-menta" stopOpacity=".65" />
+          <stop offset=".55" className="tinta-rosa" stopOpacity=".24" />
+          <stop offset="1" className="tinta-rosa" stopOpacity=".62" />
+        </linearGradient>
+        <pattern id="rayado" width="9" height="9" patternUnits="userSpaceOnUse">
+          <path
+            d="m-1 1 2-2m-2 11L10-1m-2 12 3-3"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            opacity=".24"
+          />
+        </pattern>
+      </defs>
+      {children}
+    </svg>
+  );
+}
+
+// Cada paño usa el mismo motivo de hierro, ajustado a sus cuatro esquinas.
+function Hierro({ matriz }: { matriz: string }) {
+  return (
+    <g transform={matriz}>
+      <rect width="40" height="330" fill="url(#reflejo)" />
+      <path fill="url(#rayado)" d="M0 206h40v124H0z" />
+      <g className="forja" fill="none">
+        <path d="M3 2h34v326H3z M18 3v322 M2 108h35M2 215h35" />
+        {[0, 108, 215].map((y) => (
+          <g key={y} transform={`translate(0 ${y})`}>
+            <path d="M2 7q5-10 10-2t-5 3m30-1q-5-10-10-2t5 3M3 55 19 9l18 46M3 58l16 46 18-46M18 56c-11-18-22-8-14 2 5 6 11 0 8-4m7 2c10-18 22-8 14 2-6 6-12 0-8-4M18 59c-9 1-8 10 0 13 8-4 9-12 0-13Z" />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+}
+
+function VentanaAlta({ matriz, panos }: { matriz: string; panos: number }) {
+  const ancho = panos * 69;
+  return (
+    <g transform={matriz}>
+      <rect width={ancho} height="166" className="vidrio" />
+      {Array.from({ length: panos }, (_, i) => (
+        <g key={i} transform={`translate(${69 * i} 0)`}>
+          <path d="M4 159V12q18 1 26-4 9-5 19 1l14 5v145z" className="sombra" />
+          <path
+            d="M4 159V12q18 1 26-4 9-5 19 1l14 5v145M65 2v161"
+            className="linea-fina"
+          />
+        </g>
       ))}
+      {Array.from({ length: 8 }, (_, i) => (
+        <path key={i} d={`M2 ${17 + i * 20}h${ancho - 4}`} className="linea-fina" />
+      ))}
+      <rect width={ancho} height="166" fill="none" strokeWidth="5" />
+      <path d={`M-5 168h${ancho + 12}v9H-5z`} className="madera" />
     </g>
   );
 }
 
 export function Fachada({ abriendo }: { abriendo: boolean }) {
   return (
-    <svg
-      viewBox="0 0 320 264"
-      className="dibujo edificio"
-      aria-hidden="true"
-      data-abriendo={abriendo}
+    <Grabado
+      caja="0 0 898 1200"
+      abriendo={abriendo}
+      nombre="Donde Sanchito desde la vereda. Un letrero saliente marca la entrada de cinco cristales con rejas."
     >
-      <g className="trazo-local">
-        <path d="M12 34 252 20l15 8M19 41l233-14v205M19 41v191M5 233h305M2 246h316M37 233l-21 13M254 232l28 14" />
-        <path d="M105 44h111v49H105zM101 94h119v4H101M126 44v49m23-49v49m23-49v49m22-49v49M105 55h111m-111 11h111m-111 11h111m-111 11h111" />
-        <path d="M32 50h42v43H32zM53 50v43M32 62h42M32 73h42M32 84h42M24 96h55" />
-        <path d="M21 228v-98h48v98M28 183v-46h34v46zM45 137v46M28 152h34m-34 15h34" />
-        <path d="M96 229V115h130v114M103 229V124h116v105M96 115h130m-110 0v9m20-9v9m20-9v9m20-9v9m20-9v9m20-9v9" />
-        {[134, 151, 168, 185, 202, 219].map((y) => (
-          <path key={y} d={`M96 ${y}h7m116 0h7`} />
-        ))}
-        <path d="M252 232V135l31-15 27 15v97M263 228v-64h38v64m-43-93h49" />
-      </g>
-      <path className="luz-umbral" d="M104 126h114v102H104z" />
+      <rect width="898" height="1200" className="cielo" />
+      <path className="muro" d="M-6-8h268L656 61l-17 69 9 696L0 900Z" />
+      <path fill="url(#rayado)" d="M0 0h181l458 85-16 43-19 7 3 213-30-18-1-188L0 38z" />
+      <path
+        className="madera"
+        d="m179-4 245-1 281 44 3 18-51-8-9 65-19 18-4 639 12 70 18-5-10-723 19-33 2-23L201 5Z"
+      />
+      <path className="muro" d="m653 292 245 25v490l-242 23z" />
+      <path
+        className="sombra"
+        d="m647 238 38-1 23 11 29-2 21 7 43-4 24 8 47 2 26 9v81l-247-31z"
+      />
+      {Array.from({ length: 12 }, (_, i) => (
+        <path
+          key={i}
+          d={`M${650 + i * 22} ${292 + i * 2.1}q10 0 11 9t13 1l-4 15q-12 3-14-7l-9-1z`}
+          className="madera"
+        />
+      ))}
+      <path
+        className="linea-fina"
+        d="m651 60 247 120M662 76l236 54M797 3q-23 4-27 49l-8 247M658 333l240 28m-194-4 59 52m-52-33 44 35m17 147 1-157m12 3 63-22 18 23M651 758l247-20"
+      />
+      <path
+        className="madera"
+        d="M689 349q-1 19-15 25l-2 9 9 376 12-2-13-369q22-12 23-39zM749 554l37-3 1 45-36 3z"
+      />
+      <path className="linea-fina" d="m755 560 22-1 1 28-22 2zm5 4 11-1v11h-11z" />
+      <VentanaAlta matriz="matrix(1 .12 .04 1.16 -109 45)" panos={4} />
+      <VentanaAlta matriz="matrix(1 .165 .018 1 279 96)" panos={4} />
+      <path
+        className="sombra"
+        d="M0 386l191 13v33l-22 1 2 377 42 1 9 57-222 35zM233 393l365 20 4 403-47 9-2-22-253 37v18l-52 9-6-414-9-1z"
+      />
+      <path
+        className="madera"
+        d="M0 428l142 5 7 388-149 64zM262 435l302 13-9 362-258 34z"
+      />
+      {Array.from({ length: 8 }, (_, i) => {
+        const y = 457 + i * 45;
+        return (
+          <g key={i} className="ladrillo">
+            <path
+              d={`M143 ${y}l${i % 2 ? 27 : 47} 2v21l-${i % 2 ? 27 : 47} 1z M${i % 2 ? 261 : 240} ${y + 21}l${i % 2 ? 30 : 51} 1v22h-${i % 2 ? 30 : 51}z M562 ${y - 7}l${i % 2 ? 25 : 38} 1v19l-${i % 2 ? 25 : 38} 2z`}
+            />
+          </g>
+        );
+      })}
+      <path
+        className="linea-fina"
+        d="m0 387 191 12M92 392v33m46-30 1 32m95-35 363 20m-310-16 2 40m39-37 1 37m45-34v36m44-34v36m44-34 1 37m42-35v37m40-35v37m19-35v36"
+      />
+      <Hierro matriz="matrix(1.15 .01 .012 .78 -22 446)" />
+      <Hierro matriz="matrix(1.15 .01 .012 .77 26 447)" />
+      <Hierro matriz="matrix(1 .01 .012 .76 78 448)" />
+      <path className="madera" d="M-8 523h140v6H-8zm0 90 141-3v7l-141 4z" />
+      <path className="umbral" d="m295 452 258 6-3 348-252 35z" />
       <g className="hoja hoja-izquierda">
-        <path d="M104 126h67v102h-67zM168 186v10" />
-        {barrotes.slice(0, 3).map((x) => (
-          <Reja x={x} key={x} />
-        ))}
+        <path className="madera" d="m295 452 103 3 4 371-104 16z" />
+        <Hierro matriz="matrix(.84 .018 .026 1.02 301 459)" />
+        <Hierro matriz="matrix(.78 .02 .02 .995 348 462)" />
       </g>
       <g className="hoja hoja-derecha">
-        <path d="M171 126h47v102h-47zM174 186v10" />
-        {barrotes.slice(3).map((x) => (
-          <Reja x={x} key={x} />
-        ))}
+        <path className="madera" d="m398 455 156 1-6 351-146 19z" />
+        <Hierro matriz="matrix(.73 .013 .018 .975 403 464)" />
+        <Hierro matriz="matrix(.64 .012 .019 .953 446 465)" />
+        <Hierro matriz="matrix(.68 .011 .016 .927 498 465)" />
       </g>
-      <g className="detalle-cereza">
-        <path d="m88 74 15-9v30l-15 9zM103 65l18 5v30l-18-5m-15 9 17 5 16-9M105 83q5-10 12-4-2 11-9 11-5 0-3-7zM109 89l5-10" />
-        <path d="m229 136 16-4v15l-16 4zM232 139l10-3m-10 7 8-2" />
-      </g>
-    </svg>
+      <path
+        className="linea-fina"
+        d="m593 664 45-4 3 70-46 4zm3 5 41 55m-23-60 23 55m-41-30 42 38M0 378l131 8 12 4m126-9 18 49"
+      />
+      <path className="luminoso" d="m253 261 56 6 4 76-24 36-51-3-3-67z" />
+      <path
+        className="forja"
+        fill="none"
+        d="m254 263 3 75 55 5m-55-5-18 37m31-85 8-7 6 4 5-3 12 12-3 5-1 20-28-2 1-18-6-2z"
+      />
+      <path
+        className="madera"
+        d="M281 291q-8 9-1 21 3 5 8 1 8-10-1-20-3 8-1 15-7-5-5-17z"
+      />
+      <path className="luminoso" d="m580 465 32-8-1 29-30 7z" />
+      <text x="0" y="0" transform="matrix(.96 -.22 0 1 583 477)" className="rotulo">
+        COFFEE
+        <tspan x="2" dy="11">
+          ZONE
+        </tspan>
+      </text>
+      <path className="acera" d="m-5 901 903-97v153L0 1108Z" />
+      <path fill="url(#rayado)" d="m0 1055 898-140v42L0 1108z" />
+      <path
+        className="linea-fina"
+        d="m0 1054 898-141M135 884l19 145 1 47m159-213 115 133 3 34m61-186 141 119 4 35m44-172 140 108 3 35m-542 31L0 1042m456-56 130-21m103-13 109-17"
+      />
+      <path className="sombra" d="m563 859 44-3 27 15-44 6z" />
+      <path
+        className="madera"
+        d="M24 892q5-45 44-61 21-11 48-11l16-9 10 7 11-2-4 21q4 15-13 27-9 9-26 8-21 17-45 11l-15 10-13-1-11 6z"
+      />
+      <path
+        className="linea-fina"
+        d="m114 835 16-14-2 19m5 10 8-7 4 3-8 8m-29 13q-22 10-38 5m-30 15q2-13 13-19m45-30q-18 4-30 17"
+      />
+    </Grabado>
   );
 }
 
 export function Interior({ barra = false }: { barra?: boolean }) {
   return (
-    <svg viewBox="0 0 320 264" className="dibujo edificio" aria-hidden="true">
-      <g className="trazo-local">
-        <path d="M18 243V39l168 26 116-24v202M18 243h284M186 65v80M18 39l39-25 245 27" />
-        <path d="m31 61 92 15v129l-92 26zM53 65v160m23-156v150m23-145v138M31 98l92 7m-92 30h92m-92 35 92-9m-92 44 92-18" />
-        <path d="m192 111 99-17v7l-99 18zM218 78h18l-3 17h-12zm6-4h6m6 8q9-2 5 6l-6 3m22-4h23M190 146l100-11v7l-100 13z" />
-        <path d="M222 154h64v36h-64zM237 160v22m15-22v26m15-26v20m-33-1h6m9 4h6m9-4h6" />
-        <path d="M153 192h32v48h-32zM153 210h32m-26-10h9m-9 18h9M158 191l-2-18h16l-2 18m-7-18q-3-27-18-28 0 15 18 18m1 9q7-31 19-26-5 13-19 18" />
-        {barra ? (
-          <path d="M191 239v-32h108v32M195 207v-4h96v4M224 203v-29h36v29M229 185h25m-7 0v7m-8 2h9l-2 7h-5zM268 203v-9h12v9m0-7h5v5h-5" />
-        ) : (
-          <path d="M196 213q21-12 50 0-21 12-50 0zM208 219v20m26-19v19M196 223h-13v12m-3-4h17m59 3h18m-15-28v33m15-33v33" />
-        )}
-      </g>
-      <g className="detalle-cereza faroles">
-        <path d="M145 17v40m-25 14q0-16 25-16t25 16q0 17-25 17t-25-17zM124 64q21-7 42 0m-45 8h48m-44 8q20 7 40 0" />
-        <path d="M247 27v22m-24 14q0-15 24-15t24 15q0 15-24 15t-24-15zM228 55q19-7 38 0m-42 8h46m-42 7q19 7 38 0" />
-      </g>
-      {barra && (
-        <path
-          className="detalle-cereza vapor-local"
-          d="M272 188q-5-5 0-10t0-10m7 19q-5-5 0-10"
-        />
-      )}
-    </svg>
+    <Grabado
+      caja={barra ? '577 34 447 467' : '0 0 1024 576'}
+      nombre={
+        barra
+          ? 'Detalle de la zona de servicio, con las repisas, la cafetera y los utensilios.'
+          : 'Interior de Donde Sanchito con ventanal de madera, faroles de papel, planta y nevera.'
+      }
+    >
+      <Salon />
+    </Grabado>
   );
 }

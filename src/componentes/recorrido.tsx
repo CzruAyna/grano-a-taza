@@ -22,6 +22,7 @@ function leerTema() {
 export default function Recorrido() {
   const [lugar, cambiarLugar] = useState<Lugar>('puerta');
   const [abriendo, cambiarApertura] = useState(false);
+  const [tintasEnPausa, pausarTintas] = useState(false);
   const [detalle, cambiarDetalle] = useState('');
   const titulo = useRef<HTMLHeadingElement>(null);
   const visitado = useRef(false);
@@ -78,6 +79,7 @@ export default function Recorrido() {
   return (
     <div
       className="recorrido"
+      data-pausa={tintasEnPausa}
       onKeyDown={(evento) => {
         if (evento.key === 'Escape' && lugar !== 'puerta') ir(anterior);
       }}
@@ -86,21 +88,37 @@ export default function Recorrido() {
         <button type="button" onClick={() => ir('puerta')}>
           Grano a Taza
         </button>
-        <button
-          type="button"
-          onClick={alternarTema}
-          aria-label="Cambiar tema Leche o Espresso"
-        >
-          <span aria-hidden="true">☕</span> Cambiar tema
-        </button>
+        <div className="ajustes">
+          {(lugar === 'puerta' || lugar === 'entrada' || lugar === 'barra') && (
+            <button
+              className="pausa-tintas"
+              type="button"
+              aria-pressed={tintasEnPausa}
+              onClick={() => pausarTintas(!tintasEnPausa)}
+            >
+              <span className="simbolo-pausa" aria-hidden="true">
+                {tintasEnPausa ? '▷' : 'Ⅱ'}
+              </span>
+              <span className="texto-pausa">Pausar colores</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={alternarTema}
+            aria-label="Cambiar tema Leche o Espresso"
+          >
+            <span aria-hidden="true">☕</span> Cambiar tema
+          </button>
+        </div>
       </header>
-      <main className="escena" key={lugar}>
+      <main className="escena" data-lugar={lugar} key={lugar}>
         <div className="composicion">
           <h1 ref={titulo} tabIndex={-1}>
             {nodos[lugar].titulo}
           </h1>
           {lugar === 'puerta' ? (
             <div
+              className="lamina"
               onAnimationEnd={(evento) => {
                 if (abriendo && evento.animationName === 'abrir-hoja') ir('entrada');
               }}
@@ -108,7 +126,9 @@ export default function Recorrido() {
               <Fachada abriendo={abriendo} />
             </div>
           ) : lugar === 'entrada' || lugar === 'barra' ? (
-            <Interior barra={lugar === 'barra'} />
+            <div className="lamina">
+              <Interior barra={lugar === 'barra'} />
+            </div>
           ) : (
             <svg viewBox="0 0 320 264" className="dibujo" aria-hidden="true">
               <path d={dibujos[lugar]} pathLength="1" vectorEffect="non-scaling-stroke" />
