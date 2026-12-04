@@ -1,6 +1,6 @@
 import Imagen from 'next/image';
 import Enlace from 'next/link';
-import ExplorarCafe from '@/componentes/explorar-cafe';
+import ExplorarCafe from '../componentes/explorar-cafe';
 
 export default function PaginaInicio() {
   return (
