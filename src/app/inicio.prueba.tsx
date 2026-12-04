@@ -15,7 +15,7 @@ describir('Página de inicio', () => {
       esperar(
         pantalla.getByText(/Los intercambios, las catas y el asistente llegarán/),
       ).toBeVisible();
-      esperar(pantalla.getByText('V60')).toBeVisible();
+      esperar(pantalla.getByText('16 g de café · 250 ml de agua')).toBeVisible();
     },
   );
 
