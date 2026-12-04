@@ -41,3 +41,18 @@ probar(
     ).toBeVisible();
   },
 );
+
+probar(
+  'filtra el catálogo y recalcula la receta al cambiar la dosis',
+  async ({ page: pagina }) => {
+    await pagina.goto('/');
+    await pagina.getByLabel('Proceso', { exact: true }).selectOption('Natural');
+    await esperar(pagina.getByRole('heading', { name: 'Yirgacheffe' })).toBeVisible();
+    await esperar(pagina.getByRole('heading', { name: 'Caranavi' })).toHaveCount(0);
+    await pagina.getByLabel('Método', { exact: true }).selectOption('Espresso');
+    await pagina.getByLabel('Café en gramos').fill('18');
+    await esperar(pagina.locator('output')).toHaveText('36 g de bebida en taza');
+    await pagina.getByLabel('Café en gramos').fill('');
+    await esperar(pagina.locator('output')).toContainText('Introduce entre 1 y 200');
+  },
+);

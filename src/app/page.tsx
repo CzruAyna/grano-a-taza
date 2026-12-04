@@ -1,5 +1,6 @@
 import Imagen from 'next/image';
 import Enlace from 'next/link';
+import ExplorarCafe from '@/componentes/explorar-cafe';
 
 export default function PaginaInicio() {
   return (
@@ -14,6 +15,8 @@ export default function PaginaInicio() {
         <nav aria-label="Navegación principal">
           <a href="#origen">Origen</a>
           <a href="#preparacion">Preparación</a>
+          <a href="#cafes">Cafés</a>
+          <a href="#calculadora">Calculadora</a>
         </nav>
       </header>
       <main id="contenido" tabIndex={-1}>
@@ -75,6 +78,7 @@ export default function PaginaInicio() {
             </div>
           </div>
         </section>
+        <ExplorarCafe />
         <section className="marco bloque" aria-labelledby="estado">
           <h2 id="estado">Estamos preparando la casa</h2>
           <p>
