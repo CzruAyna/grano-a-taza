@@ -15,7 +15,7 @@ describir('Página de inicio', () => {
       esperar(
         pantalla.getByText(/Los intercambios, las catas y el asistente llegarán/),
       ).toBeVisible();
-      esperar(pantalla.queryByRole('button')).not.toBeInTheDocument();
+      esperar(pantalla.getByText('V60')).toBeVisible();
     },
   );
 
