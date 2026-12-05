@@ -25,6 +25,7 @@ export default function Recorrido() {
   const [tintasEnPausa, pausarTintas] = useState(false);
   const [detalle, cambiarDetalle] = useState('');
   const titulo = useRef<HTMLHeadingElement>(null);
+  const ajustes = useRef<HTMLDetailsElement>(null);
   const visitado = useRef(false);
 
   useEffect(() => {
@@ -52,6 +53,7 @@ export default function Recorrido() {
     if (destino === lugar) return;
     cambiarApertura(false);
     visitado.current = true;
+    if (ajustes.current) ajustes.current.open = false;
     cambiarDetalle('');
     cambiarLugar(destino);
   }
@@ -76,127 +78,151 @@ export default function Recorrido() {
     localStorage.setItem('grano-tema', siguiente);
   }
 
+  const fotografico = lugar === 'puerta' || lugar === 'entrada' || lugar === 'barra';
+
   return (
     <div
       className="recorrido"
+      data-fotografico={fotografico}
       data-pausa={tintasEnPausa}
       onKeyDown={(evento) => {
-        if (evento.key === 'Escape' && lugar !== 'puerta') ir(anterior);
+        if (evento.key !== 'Escape') return;
+        if (ajustes.current?.open) {
+          ajustes.current.open = false;
+          ajustes.current.querySelector('summary')?.focus();
+        } else if (lugar !== 'puerta') ir(anterior);
       }}
     >
       <header className="cabecera">
-        <button type="button" onClick={() => ir('puerta')}>
-          Grano a Taza
-        </button>
-        <div className="ajustes">
-          {(lugar === 'puerta' || lugar === 'entrada' || lugar === 'barra') && (
-            <button
-              className="pausa-tintas"
-              type="button"
-              aria-pressed={tintasEnPausa}
-              onClick={() => pausarTintas(!tintasEnPausa)}
-            >
-              <span className="simbolo-pausa" aria-hidden="true">
-                {tintasEnPausa ? '▷' : 'Ⅱ'}
-              </span>
-              <span className="texto-pausa">Pausar colores</span>
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={alternarTema}
-            aria-label="Cambiar tema Leche o Espresso"
-          >
-            <span aria-hidden="true">☕</span> Cambiar tema
+        {lugar === 'puerta' ? (
+          <h1 ref={titulo} tabIndex={-1}>
+            Grano a Taza
+          </h1>
+        ) : (
+          <button className="marca" onClick={() => ir('puerta')}>
+            Grano a Taza
           </button>
-        </div>
+        )}
+        <details
+          ref={ajustes}
+          className="ajustes"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+          }}
+        >
+          <summary aria-label="Ajustes del recorrido" title="Ajustes del recorrido">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 7h8m4 0h6M3 17h3m5 0h10" />
+              <circle cx="13" cy="7" r="2.5" />
+              <circle cx="8.5" cy="17" r="2.5" />
+            </svg>
+          </summary>
+          <div>
+            <button onClick={alternarTema} aria-label="Cambiar tema Leche o Espresso">
+              Cambiar tema
+            </button>
+            {fotografico && (
+              <button
+                className="pausa-tintas"
+                aria-pressed={tintasEnPausa}
+                onClick={() => pausarTintas(!tintasEnPausa)}
+              >
+                Pausar colores
+              </button>
+            )}
+          </div>
+        </details>
       </header>
       <main className="escena" data-lugar={lugar} key={lugar}>
-        <div className="composicion">
-          <h1 ref={titulo} tabIndex={-1}>
-            {nodos[lugar].titulo}
-          </h1>
-          {lugar === 'puerta' ? (
-            <div
-              className="lamina"
-              onAnimationEnd={(evento) => {
-                if (abriendo && evento.animationName === 'abrir-hoja') ir('entrada');
-              }}
-            >
-              <Fachada abriendo={abriendo} />
-            </div>
-          ) : lugar === 'entrada' || lugar === 'barra' ? (
-            <div className="lamina">
-              <Interior barra={lugar === 'barra'} />
-            </div>
-          ) : (
-            <svg viewBox="0 0 320 264" className="dibujo" aria-hidden="true">
-              <path d={dibujos[lugar]} pathLength="1" vectorEffect="non-scaling-stroke" />
-            </svg>
-          )}
-          {lugar === 'puerta' && (
-            <button className="acento" aria-disabled={abriendo} onClick={abrirPuerta}>
-              Empuja.
-            </button>
-          )}
-          {lugar === 'entrada' && (
-            <nav className="caminos" aria-label="Tres caminos">
-              {nodos.entrada.salidas.map((salida) => (
-                <button
-                  className="acento"
-                  key={salida}
-                  onClick={() => ir(salida as Lugar)}
-                >
-                  {nodos[salida as Lugar].titulo}
-                </button>
-              ))}
-            </nav>
-          )}
-          {lugar === 'barra' && (
-            <button
-              className="acento"
-              onClick={() => cambiarDetalle(detalle ? '' : '¿Lo de siempre?')}
-            >
-              Toca la barra
-            </button>
-          )}
-          {lugar === 'conocer' && (
-            <div className="caminos" aria-label="Notas de café">
-              {['Cítrico', 'Chocolate', 'Floral'].map((nota) => (
-                <button
-                  key={nota}
-                  aria-pressed={detalle === nota}
-                  onClick={() => cambiarDetalle(nota)}
-                >
-                  {nota}
-                </button>
-              ))}
-            </div>
-          )}
-          {lugar === 'compartir' && (
-            <div className="caminos">
-              {['Tengo café', 'Busco café'].map((accion) => (
-                <button
-                  key={accion}
-                  onClick={() => cambiarDetalle(accion + ': el acceso llegará pronto.')}
-                >
-                  {accion}
-                </button>
-              ))}
-            </div>
-          )}
-          {lugar !== 'puerta' && lugar !== 'entrada' && (
-            <p className="detalle" role="status">
-              {detalle}
-            </p>
-          )}
-        </div>
-      </main>
-      <footer className="controles">
-        {lugar !== 'puerta' && (
+        {lugar === 'puerta' ? (
           <>
-            <button onClick={() => ir(anterior)}>← Volver</button>
-            <nav aria-label="Plano de la cafetería" className="plano">
+            <Fachada
+              abriendo={abriendo}
+              abrir={abrirPuerta}
+              entrar={() => ir('entrada')}
+            />
+            <div className="pie-foto">
+              <p className="direccion">Bolívar 954 · Oruro</p>
+              <p className="nombre-local">Donde Sanchito</p>
+              <p className="indicio">Toca la puerta para entrar</p>
+            </div>
+          </>
+        ) : (
+          <>
+            {(lugar === 'entrada' || lugar === 'barra') && (
+              <Interior barra={lugar === 'barra'} />
+            )}
+            <div className={fotografico ? 'pie-foto' : 'seccion'}>
+              <h1 ref={titulo} tabIndex={-1}>
+                {nodos[lugar].titulo}
+              </h1>
+              {lugar === 'compartir' || lugar === 'conocer' ? (
+                <svg viewBox="0 0 320 264" className="dibujo" aria-hidden="true">
+                  <path
+                    d={dibujos[lugar]}
+                    pathLength="1"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              ) : null}
+              {lugar === 'entrada' && (
+                <nav className="caminos" aria-label="Plano de la cafetería">
+                  {caminos.map((camino) => (
+                    <button key={camino} onClick={() => ir(camino)}>
+                      {nodos[camino].titulo}
+                    </button>
+                  ))}
+                </nav>
+              )}
+              {lugar === 'barra' && (
+                <button
+                  className="texto-accion"
+                  onClick={() => cambiarDetalle(detalle ? '' : '¿Lo de siempre?')}
+                >
+                  Toca la barra
+                </button>
+              )}
+              {lugar === 'conocer' && (
+                <div className="caminos" aria-label="Notas de café">
+                  {['Cítrico', 'Chocolate', 'Floral'].map((nota) => (
+                    <button
+                      key={nota}
+                      aria-pressed={nota === detalle}
+                      onClick={() => cambiarDetalle(nota)}
+                    >
+                      {nota}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {lugar === 'compartir' && (
+                <div className="caminos">
+                  {['Tengo café', 'Busco café'].map((accion) => (
+                    <button
+                      key={accion}
+                      onClick={() =>
+                        cambiarDetalle(accion + ': el acceso llegará pronto.')
+                      }
+                    >
+                      {accion}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {lugar !== 'entrada' && (
+                <p className="detalle" role="status">
+                  {detalle}
+                </p>
+              )}
+            </div>
+          </>
+        )}
+      </main>
+      {lugar !== 'puerta' && (
+        <footer className="controles">
+          <button onClick={() => ir(anterior)}>← Volver</button>
+          {lugar !== 'entrada' && (
+            <nav className="plano" aria-label="Plano de la cafetería">
               {caminos.map((camino) => (
                 <button
                   key={camino}
@@ -207,9 +233,9 @@ export default function Recorrido() {
                 </button>
               ))}
             </nav>
-          </>
-        )}
-      </footer>
+          )}
+        </footer>
+      )}
     </div>
   );
 }
