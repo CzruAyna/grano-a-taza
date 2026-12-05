@@ -7,7 +7,9 @@ it('abre la entrada y vuelve a la puerta', () => {
 
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
   try {
-    fireEvent.click(screen.getByRole('button', { name: 'Empuja.' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Abrir la puerta de Donde Sanchito' }),
+    );
   } finally {
     vi.unstubAllGlobals();
   }
@@ -15,5 +17,7 @@ it('abre la entrada y vuelve a la puerta', () => {
   expect(screen.getByRole('navigation', { name: 'Plano de la cafetería' })).toBeVisible();
 
   fireEvent.keyDown(screen.getByRole('heading'), { key: 'Escape' });
-  expect(screen.getByRole('button', { name: 'Empuja.' })).toBeVisible();
+  expect(
+    screen.getByRole('button', { name: 'Abrir la puerta de Donde Sanchito' }),
+  ).toBeVisible();
 });
